@@ -26,7 +26,9 @@ export const CATS = Object.freeze([
   { key: 'ride', name: '탈것', color: '#a066f0' },
 ]);
 
-const P = (id, cat, name, say, anim, sound, colors, hints = null) => ({ id, cat, name, say, anim, sound, colors, hints });
+import { HINTS } from './hints.js';
+
+const P = (id, cat, name, say, anim, sound, colors, hints = null) => ({ id, cat, name, say, anim, sound, colors, hints: hints || HINTS[id] || null });
 
 export const PAGES = Object.freeze([
   // 동물
