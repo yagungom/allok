@@ -1,10 +1,10 @@
 # Codex 작업 지시 — 알록달록! 컬러링북 선 그림 25장 + 아이콘 1장
 
-VS Code의 Codex에게 "docs/CODEX.md 대로 해 줘"라고 하면 됩니다. (GitHub 이슈에도 같은 내용이 있어요)
+ChatGPT(Codex, GitHub 연결)나 VS Code Codex에게 "yagungom/allok 저장소의 docs/CODEX.md 대로 해 줘"라고 하면 됩니다. (GitHub 이슈 #1에도 같은 내용이 있어요)
 
 ## 할 일
 
-`docs/PROMPTS.md` 에 있는 그림 26장을 **Codex 자체 이미지 생성 기능**(ChatGPT 구독, API 키 없이)으로 그려서, 적힌 경로에 저장하고 GitHub에 올린다.
+`docs/PROMPTS.md` 에 있는 그림 26장을 **ChatGPT·Codex 자체 이미지 생성 기능**(구독, API 키 없이)으로 그려서, 적힌 경로에 저장하고 GitHub에 올린다.
 
 ## 순서
 
@@ -25,13 +25,13 @@ VS Code의 Codex에게 "docs/CODEX.md 대로 해 줘"라고 하면 됩니다. (G
    - [ ] 공룡은 웃는 얼굴로 무섭지 않음
 5. 확인이 끝난 그림은 **PNG로** `docs/PROMPTS.md` 에 적힌 경로·이름 그대로 저장하고, 한 장마다 바로 커밋·push
    - 커밋 메시지: `그림: assets/pages/cat.png` 처럼 파일 경로
-   - `git push origin main`
+   - `git push origin main` (main 에 바로 못 올리는 환경이면 PR 하나로 올려도 됨 → Claude가 확인하고 머지)
 6. 26장 모두 끝나면 이슈에 댓글로 결과를 남긴다: 만든 파일 목록, 그림마다 다시 그린 횟수, 마음에 안 드는 점이 남은 그림.
 
 ## 하지 말 것
 
 - 코드(`js/`, `css/`, `index.html`), `docs/PROMPTS.md`, 이 파일은 고치지 않는다. **그림 파일만 추가**
 - 색칠한 그림을 따로 그리지 않는다 (게임이 칠함). 그림을 줄이거나 webp로 바꾸지 않는다 (나중에 Claude가 정리)
-- ChatGPT 웹 채팅창을 자동으로 조작하지 않는다 (OpenAI 약관 위반). Codex 자체 이미지 생성만 사용
+- 다른 프로그램이 ChatGPT 화면을 자동으로 조작하게 하지 않는다 (OpenAI 약관 위반). ChatGPT·Codex 자체 이미지 생성만 사용
 - 이미 올라간 그림을 강제 푸시로 덮어쓰지 않는다. 다시 그리면 새 커밋으로 올린다
-- `main` 이 아닌 다른 브랜치에 올리지 않는다
+- 브랜치를 여러 개 만들지 않는다 (main 에 바로, 안 되면 PR 하나에 모아서)
