@@ -1,0 +1,752 @@
+{
+ "repo": "allok",
+ "title": "알록달록! 컬러링북",
+ "count": 93,
+ "chars": 714,
+ "lines": [
+  {
+   "id": "ko-6d50b5d9",
+   "file": "assets/voice/woman/ko-6d50b5d9.mp3",
+   "lang": "ko",
+   "text": "빨강!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-bcf17439",
+   "file": "assets/voice/woman/ko-bcf17439.mp3",
+   "lang": "ko",
+   "text": "주황!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-696c4be5",
+   "file": "assets/voice/woman/ko-696c4be5.mp3",
+   "lang": "ko",
+   "text": "노랑!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-9ff43301",
+   "file": "assets/voice/woman/ko-9ff43301.mp3",
+   "lang": "ko",
+   "text": "초록!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-61187701",
+   "file": "assets/voice/woman/ko-61187701.mp3",
+   "lang": "ko",
+   "text": "파랑!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-bb2a7df0",
+   "file": "assets/voice/woman/ko-bb2a7df0.mp3",
+   "lang": "ko",
+   "text": "보라!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-2a50756d",
+   "file": "assets/voice/woman/ko-2a50756d.mp3",
+   "lang": "ko",
+   "text": "분홍!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-1334cb4d",
+   "file": "assets/voice/woman/ko-1334cb4d.mp3",
+   "lang": "ko",
+   "text": "갈색!",
+   "group": "색 이름",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-f6ee0ff7",
+   "file": "assets/voice/woman/ko-f6ee0ff7.mp3",
+   "lang": "ko",
+   "text": "고양이를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-a966f6f4",
+   "file": "assets/voice/woman/ko-a966f6f4.mp3",
+   "lang": "ko",
+   "text": "고양이! 주황 고양이!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-71ebfa9e",
+   "file": "assets/voice/woman/ko-71ebfa9e.mp3",
+   "lang": "ko",
+   "text": "고양이",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-56784315",
+   "file": "assets/voice/woman/ko-56784315.mp3",
+   "lang": "ko",
+   "text": "강아지를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-52827970",
+   "file": "assets/voice/woman/ko-52827970.mp3",
+   "lang": "ko",
+   "text": "강아지! 갈색 강아지!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-90a16f60",
+   "file": "assets/voice/woman/ko-90a16f60.mp3",
+   "lang": "ko",
+   "text": "강아지",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-de048f1d",
+   "file": "assets/voice/woman/ko-de048f1d.mp3",
+   "lang": "ko",
+   "text": "병아리를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-309f8e1d",
+   "file": "assets/voice/woman/ko-309f8e1d.mp3",
+   "lang": "ko",
+   "text": "병아리! 노란 병아리!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-e9277b28",
+   "file": "assets/voice/woman/ko-e9277b28.mp3",
+   "lang": "ko",
+   "text": "병아리",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-f00d48f8",
+   "file": "assets/voice/woman/ko-f00d48f8.mp3",
+   "lang": "ko",
+   "text": "돼지를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-d87827d8",
+   "file": "assets/voice/woman/ko-d87827d8.mp3",
+   "lang": "ko",
+   "text": "돼지! 분홍 돼지!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a79962ad",
+   "file": "assets/voice/woman/ko-a79962ad.mp3",
+   "lang": "ko",
+   "text": "돼지",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7bf563fe",
+   "file": "assets/voice/woman/ko-7bf563fe.mp3",
+   "lang": "ko",
+   "text": "물고기를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-5d422e65",
+   "file": "assets/voice/woman/ko-5d422e65.mp3",
+   "lang": "ko",
+   "text": "물고기! 파란 물고기!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-f3064c07",
+   "file": "assets/voice/woman/ko-f3064c07.mp3",
+   "lang": "ko",
+   "text": "물고기",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-04bb6e30",
+   "file": "assets/voice/woman/ko-04bb6e30.mp3",
+   "lang": "ko",
+   "text": "토끼를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-4854ad98",
+   "file": "assets/voice/woman/ko-4854ad98.mp3",
+   "lang": "ko",
+   "text": "토끼! 분홍 토끼!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-de2f93c5",
+   "file": "assets/voice/woman/ko-de2f93c5.mp3",
+   "lang": "ko",
+   "text": "토끼",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-171947cc",
+   "file": "assets/voice/woman/ko-171947cc.mp3",
+   "lang": "ko",
+   "text": "사과를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-d94bf317",
+   "file": "assets/voice/woman/ko-d94bf317.mp3",
+   "lang": "ko",
+   "text": "사과! 빨간 사과!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-83e137e9",
+   "file": "assets/voice/woman/ko-83e137e9.mp3",
+   "lang": "ko",
+   "text": "사과",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-0cf1c476",
+   "file": "assets/voice/woman/ko-0cf1c476.mp3",
+   "lang": "ko",
+   "text": "바나나를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-2791d9a9",
+   "file": "assets/voice/woman/ko-2791d9a9.mp3",
+   "lang": "ko",
+   "text": "바나나! 노란 바나나!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-41b819bf",
+   "file": "assets/voice/woman/ko-41b819bf.mp3",
+   "lang": "ko",
+   "text": "바나나",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-15a8b1dc",
+   "file": "assets/voice/woman/ko-15a8b1dc.mp3",
+   "lang": "ko",
+   "text": "딸기를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-315d4f27",
+   "file": "assets/voice/woman/ko-315d4f27.mp3",
+   "lang": "ko",
+   "text": "딸기! 빨간 딸기!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-2b3bd4f9",
+   "file": "assets/voice/woman/ko-2b3bd4f9.mp3",
+   "lang": "ko",
+   "text": "딸기",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7e1aded4",
+   "file": "assets/voice/woman/ko-7e1aded4.mp3",
+   "lang": "ko",
+   "text": "포도를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-f6b899b8",
+   "file": "assets/voice/woman/ko-f6b899b8.mp3",
+   "lang": "ko",
+   "text": "포도! 보라색 포도!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-7040ad71",
+   "file": "assets/voice/woman/ko-7040ad71.mp3",
+   "lang": "ko",
+   "text": "포도",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-c84e79ab",
+   "file": "assets/voice/woman/ko-c84e79ab.mp3",
+   "lang": "ko",
+   "text": "수박을 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7bf7d4f6",
+   "file": "assets/voice/woman/ko-7bf7d4f6.mp3",
+   "lang": "ko",
+   "text": "수박! 초록 수박!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-928369f2",
+   "file": "assets/voice/woman/ko-928369f2.mp3",
+   "lang": "ko",
+   "text": "수박",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-d7933b69",
+   "file": "assets/voice/woman/ko-d7933b69.mp3",
+   "lang": "ko",
+   "text": "당근을 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-ed7bbf8a",
+   "file": "assets/voice/woman/ko-ed7bbf8a.mp3",
+   "lang": "ko",
+   "text": "당근! 주황 당근!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-61d3c7d4",
+   "file": "assets/voice/woman/ko-61d3c7d4.mp3",
+   "lang": "ko",
+   "text": "당근",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7ba00dba",
+   "file": "assets/voice/woman/ko-7ba00dba.mp3",
+   "lang": "ko",
+   "text": "토마토를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7f8da18d",
+   "file": "assets/voice/woman/ko-7f8da18d.mp3",
+   "lang": "ko",
+   "text": "토마토! 빨간 토마토!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a1b6e48b",
+   "file": "assets/voice/woman/ko-a1b6e48b.mp3",
+   "lang": "ko",
+   "text": "토마토",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-30362ba4",
+   "file": "assets/voice/woman/ko-30362ba4.mp3",
+   "lang": "ko",
+   "text": "가지를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-6ece1be8",
+   "file": "assets/voice/woman/ko-6ece1be8.mp3",
+   "lang": "ko",
+   "text": "가지! 보라색 가지!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a403ec01",
+   "file": "assets/voice/woman/ko-a403ec01.mp3",
+   "lang": "ko",
+   "text": "가지",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-f4d4c231",
+   "file": "assets/voice/woman/ko-f4d4c231.mp3",
+   "lang": "ko",
+   "text": "옥수수를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-0b3880d5",
+   "file": "assets/voice/woman/ko-0b3880d5.mp3",
+   "lang": "ko",
+   "text": "옥수수! 노란 옥수수!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-18bcdc14",
+   "file": "assets/voice/woman/ko-18bcdc14.mp3",
+   "lang": "ko",
+   "text": "옥수수",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-a47f021c",
+   "file": "assets/voice/woman/ko-a47f021c.mp3",
+   "lang": "ko",
+   "text": "브로콜리를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-139db9bc",
+   "file": "assets/voice/woman/ko-139db9bc.mp3",
+   "lang": "ko",
+   "text": "브로콜리! 초록 브로콜리!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-8b5cc2b9",
+   "file": "assets/voice/woman/ko-8b5cc2b9.mp3",
+   "lang": "ko",
+   "text": "브로콜리",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-783feb8e",
+   "file": "assets/voice/woman/ko-783feb8e.mp3",
+   "lang": "ko",
+   "text": "티라노를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7245bf80",
+   "file": "assets/voice/woman/ko-7245bf80.mp3",
+   "lang": "ko",
+   "text": "티라노! 초록 티라노!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-1b230997",
+   "file": "assets/voice/woman/ko-1b230997.mp3",
+   "lang": "ko",
+   "text": "티라노",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-b6c07aac",
+   "file": "assets/voice/woman/ko-b6c07aac.mp3",
+   "lang": "ko",
+   "text": "브라키오를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-1bc55427",
+   "file": "assets/voice/woman/ko-1bc55427.mp3",
+   "lang": "ko",
+   "text": "브라키오! 파란 브라키오!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-c51cca09",
+   "file": "assets/voice/woman/ko-c51cca09.mp3",
+   "lang": "ko",
+   "text": "브라키오",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-589c2909",
+   "file": "assets/voice/woman/ko-589c2909.mp3",
+   "lang": "ko",
+   "text": "트리케라톱스를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-709255ea",
+   "file": "assets/voice/woman/ko-709255ea.mp3",
+   "lang": "ko",
+   "text": "트리케라톱스! 주황 트리케라톱스!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-4d687b4c",
+   "file": "assets/voice/woman/ko-4d687b4c.mp3",
+   "lang": "ko",
+   "text": "트리케라톱스",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-79921272",
+   "file": "assets/voice/woman/ko-79921272.mp3",
+   "lang": "ko",
+   "text": "스테고를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-56a6d7a8",
+   "file": "assets/voice/woman/ko-56a6d7a8.mp3",
+   "lang": "ko",
+   "text": "스테고! 초록 스테고!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-a192b2e3",
+   "file": "assets/voice/woman/ko-a192b2e3.mp3",
+   "lang": "ko",
+   "text": "스테고",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-96112c9b",
+   "file": "assets/voice/woman/ko-96112c9b.mp3",
+   "lang": "ko",
+   "text": "자동차를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-85330a95",
+   "file": "assets/voice/woman/ko-85330a95.mp3",
+   "lang": "ko",
+   "text": "자동차! 빨간 자동차!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-12d93dfa",
+   "file": "assets/voice/woman/ko-12d93dfa.mp3",
+   "lang": "ko",
+   "text": "자동차",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-1d110f9c",
+   "file": "assets/voice/woman/ko-1d110f9c.mp3",
+   "lang": "ko",
+   "text": "버스를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-a3c9443b",
+   "file": "assets/voice/woman/ko-a3c9443b.mp3",
+   "lang": "ko",
+   "text": "버스! 노란 버스!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-32664739",
+   "file": "assets/voice/woman/ko-32664739.mp3",
+   "lang": "ko",
+   "text": "버스",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-bc60aec7",
+   "file": "assets/voice/woman/ko-bc60aec7.mp3",
+   "lang": "ko",
+   "text": "비행기를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-3600d31d",
+   "file": "assets/voice/woman/ko-3600d31d.mp3",
+   "lang": "ko",
+   "text": "비행기! 파란 비행기!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-e96ce56e",
+   "file": "assets/voice/woman/ko-e96ce56e.mp3",
+   "lang": "ko",
+   "text": "비행기",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-4b5b33ba",
+   "file": "assets/voice/woman/ko-4b5b33ba.mp3",
+   "lang": "ko",
+   "text": "배를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-d816f495",
+   "file": "assets/voice/woman/ko-d816f495.mp3",
+   "lang": "ko",
+   "text": "배! 빨간 배!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-6e93ca8b",
+   "file": "assets/voice/woman/ko-6e93ca8b.mp3",
+   "lang": "ko",
+   "text": "배",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-2241bcbc",
+   "file": "assets/voice/woman/ko-2241bcbc.mp3",
+   "lang": "ko",
+   "text": "기차를 칠해 볼까?",
+   "group": "시작",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-0ea2717c",
+   "file": "assets/voice/woman/ko-0ea2717c.mp3",
+   "lang": "ko",
+   "text": "기차! 초록 기차!",
+   "group": "다 칠함",
+   "style": "cheer"
+  },
+  {
+   "id": "ko-d731c899",
+   "file": "assets/voice/woman/ko-d731c899.mp3",
+   "lang": "ko",
+   "text": "기차",
+   "group": "색칠책",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-7a4e1f95",
+   "file": "assets/voice/woman/ko-7a4e1f95.mp3",
+   "lang": "ko",
+   "text": "무엇을 칠할까?",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-55b2cffa",
+   "file": "assets/voice/woman/ko-55b2cffa.mp3",
+   "lang": "ko",
+   "text": "손을 들어 보세요!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-3a844c7d",
+   "file": "assets/voice/woman/ko-3a844c7d.mp3",
+   "lang": "ko",
+   "text": "진짜 색으로 칠해요!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-66e5ac56",
+   "file": "assets/voice/woman/ko-66e5ac56.mp3",
+   "lang": "ko",
+   "text": "내 맘대로 칠해요!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-47fb84a1",
+   "file": "assets/voice/woman/ko-47fb84a1.mp3",
+   "lang": "ko",
+   "text": "우리 집 색칠책이에요!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-f73da40f",
+   "file": "assets/voice/woman/ko-f73da40f.mp3",
+   "lang": "ko",
+   "text": "동물!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-f5e52848",
+   "file": "assets/voice/woman/ko-f5e52848.mp3",
+   "lang": "ko",
+   "text": "과일!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-cee31f70",
+   "file": "assets/voice/woman/ko-cee31f70.mp3",
+   "lang": "ko",
+   "text": "채소!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-9b97347a",
+   "file": "assets/voice/woman/ko-9b97347a.mp3",
+   "lang": "ko",
+   "text": "공룡!",
+   "group": "안내",
+   "style": "gentle"
+  },
+  {
+   "id": "ko-196f4373",
+   "file": "assets/voice/woman/ko-196f4373.mp3",
+   "lang": "ko",
+   "text": "탈것!",
+   "group": "안내",
+   "style": "gentle"
+  }
+ ]
+}

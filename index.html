@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffb02e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="알록달록">
+  <meta name="description" content="동물·과일·채소·공룡·탈것 그림을 팔을 휘두르거나 손가락으로 칠하는 아기 색칠놀이. 칠할 때마다 색 이름을 불러 줘요">
+  <title>알록달록! 컬러링북</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fx.css">
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/fx.js"></script>
+  <!-- 방문 통계 (Vercel Web Analytics: 쿠키 없음, 같은 도메인에서만 불러옴) -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body data-screen="title">
+  <canvas id="game" aria-label="색칠 화면"></canvas>
+
+  <div id="ui">
+    <!-- 시작 -->
+    <section id="scr-title" class="screen">
+      <div class="corner corner-l">
+        <button type="button" class="btn btn-icon" data-portal aria-label="게임 목록" title="게임 목록">🏠</button>
+      </div>
+      <div class="corner corner-r">
+        <button type="button" class="btn btn-icon" id="btn-fs" aria-label="전체화면" title="전체화면">⛶</button>
+        <button type="button" class="btn btn-icon" id="btn-settings" aria-label="설정" title="설정">⚙️</button>
+      </div>
+      <div class="title-wrap">
+        <h1 class="logo" aria-label="알록달록 컬러링북">
+          <span class="l1" aria-hidden="true"><b>알</b><b>록</b><b>달</b><b>록</b></span>
+          <span class="l2" aria-hidden="true">컬러링북</span>
+        </h1>
+        <p class="tagline" data-rotate="*동물·과일·채소·공룡*을 칠해요|칠할 때마다 *색 이름*을 불러 줘요|다 칠하면 그림이 *움직여요*">팔을 <b>휘휘</b> 저으면 물감이 <b>촥!</b></p>
+        <div class="mode" role="radiogroup" aria-label="칠하는 방법">
+          <button type="button" class="mode-btn" data-mode="free" role="radio"><span class="sw sw-free" aria-hidden="true"></span>내 맘대로</button>
+          <button type="button" class="mode-btn" data-mode="real" role="radio"><span class="sw sw-real" aria-hidden="true"></span>진짜 색으로 <small>아기</small></button>
+        </div>
+        <div class="start-row">
+          <button type="button" class="btn btn-big btn-cam" id="btn-cam">📷 카메라로 칠하기<small>팔을 휘둘러 칠해요</small></button>
+          <button type="button" class="btn btn-big btn-touch" id="btn-touch">👆 손가락으로 칠하기<small>폰·태블릿</small></button>
+        </div>
+        <button type="button" class="btn btn-album" id="btn-album">우리 집 색칠책 <span class="count" id="album-count"></span></button>
+        <p class="privacy">🔒 카메라 영상은 이 기기 안에서만 쓰고 저장하지 않아요 · 색칠책은 이 기기에만 저장돼요</p>
+      </div>
+    </section>
+
+    <!-- 불러오기 -->
+    <section id="scr-loading" class="screen">
+      <div class="card center">
+        <div class="spinner" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p id="loading-msg">준비하고 있어요…</p>
+        <button type="button" class="btn" id="btn-load-cancel">돌아가기</button>
+      </div>
+    </section>
+
+    <!-- 카메라 안 됨 -->
+    <section id="scr-camerr" class="screen">
+      <div class="card center">
+        <h2>카메라를 켤 수 없어요</h2>
+        <p id="camerr-msg" class="muted"></p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="btn-camerr-touch">손가락으로 칠하기</button>
+          <button type="button" class="btn" id="btn-camerr-back">처음으로</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 그림 고르기 -->
+    <section id="scr-pick" class="screen">
+      <header class="bar">
+        <button type="button" class="btn btn-icon" id="btn-pick-back" data-hand aria-label="처음으로">←</button>
+        <h2 class="bar-title">무엇을 칠할까?</h2>
+        <button type="button" class="btn btn-icon" id="btn-pick-album" data-hand aria-label="색칠책">📒</button>
+      </header>
+      <nav class="cats" id="cats" aria-label="그림 묶음"></nav>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- 칠하기 -->
+    <section id="scr-play" class="screen passthrough">
+      <header class="bar bar-play">
+        <button type="button" class="btn btn-icon" id="btn-play-back" data-hand data-hand-ms="1600" aria-label="그림 고르기로">←</button>
+        <div class="play-name"><span id="play-name"></span><span class="dots" id="play-dots" aria-hidden="true"></span></div>
+        <button type="button" class="btn btn-icon" id="btn-play-reset" data-hand data-hand-ms="1600" aria-label="처음부터 다시">🔄</button>
+      </header>
+      <canvas id="mirror" width="320" height="180" aria-hidden="true"></canvas>
+      <p class="hint" id="play-hint"></p>
+    </section>
+
+    <!-- 다 칠함 -->
+    <section id="scr-done" class="screen passthrough">
+      <div class="done-row">
+        <button type="button" class="btn btn-primary btn-big" id="btn-next" data-hand>다음 그림 ▶</button>
+        <button type="button" class="btn btn-big" id="btn-again" data-hand>또 칠하기</button>
+        <button type="button" class="btn btn-big" id="btn-done-album" data-hand>색칠책 보기</button>
+      </div>
+    </section>
+
+    <!-- 색칠책 -->
+    <section id="scr-album" class="screen">
+      <header class="bar">
+        <button type="button" class="btn btn-icon" id="btn-album-back" data-hand aria-label="돌아가기">←</button>
+        <h2 class="bar-title">우리 집 색칠책</h2>
+        <span class="bar-gap"></span>
+      </header>
+      <div class="album" id="album"></div>
+      <p class="empty" id="album-empty">아직 비어 있어요. 그림을 다 칠하면 여기에 모여요!</p>
+    </section>
+
+    <!-- 색칠책 크게 보기 -->
+    <section id="scr-view" class="screen dim">
+      <div class="view">
+        <img id="view-img" alt="">
+        <p id="view-cap"></p>
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="btn-view-close" data-hand>닫기</button>
+          <button type="button" class="btn btn-danger" id="btn-view-del">지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설정 -->
+    <section id="scr-settings" class="screen dim">
+      <div class="card settings">
+        <h2>설정</h2>
+        <label class="sw-row"><span>효과음</span><input type="checkbox" id="set-sfx"></label>
+        <label class="sw-row"><span>배경 음악</span><input type="checkbox" id="set-bgm"></label>
+        <label class="sw-row"><span>목소리 (색 이름 불러 주기)</span><input type="checkbox" id="set-voice"></label>
+        <label class="sw-row"><span>거울 화면 (카메라)</span><input type="checkbox" id="set-mirror"></label>
+        <label class="sel-row"><span>팔 닿는 범위</span>
+          <select id="set-reach"><option value="0.8">넓게 (팔을 크게)</option><option value="1">보통</option><option value="1.3">좁게 (조금만 움직여도)</option></select>
+        </label>
+        <label class="sel-row"><span>손 찾기</span>
+          <select id="set-model"><option value="lite">가볍게 (대부분 폰·TV)</option><option value="full">정확하게 (최신 기기)</option></select>
+        </label>
+        <label class="sel-row" id="cam-row" hidden><span>카메라</span><select id="set-cam"></select></label>
+        <p class="muted small" id="voice-credit"></p>
+        <button type="button" class="btn btn-primary" id="btn-settings-close">닫기</button>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="hands" aria-hidden="true"></canvas>
+</body>
+</html>
