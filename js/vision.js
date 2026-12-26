@@ -1,6 +1,7 @@
 // 카메라 → 손 위치. 무거운 인식은 워커에서, 여기서는 영상 받기와 손 → 화면 붓 위치 바꾸기만
 // 개인정보: 카메라 영상은 이 기기의 메모리 안에서만 처리되고, 저장·전송되지 않습니다.
 import { PoseCore } from './pose-core.js';
+import { Cutout } from './cutout.js';
 
 const abs = (p) => new URL(p, document.baseURI).href;
 const PATHS = { BUNDLE: 'vendor/mediapipe/vision_bundle.mjs', WASM: 'vendor/mediapipe/wasm', POSE: { lite: 'models/pose_landmarker_lite.task', full: 'models/pose_landmarker_full.task' } };
@@ -13,9 +14,8 @@ export class CameraVision {
     this.video = document.createElement('video');
     this.video.muted = true; this.video.playsInline = true; this.video.setAttribute('playsinline', '');
     this.PW = 448; this.PH = 252;
-    this.small = document.createElement('canvas'); this.small.width = this.PW; this.small.height = this.PH;
-    this.sctx = this.small.getContext('2d');
-    this.persons = []; this.seq = 0; this.at = 0; this.running = false; this.busy = false; this.ready = false;
+    this.cutout = new Cutout();   // 방을 지우고 오려 낸 사람 (작은 거울용)
+    this.persons = []; this.seq = 0; this.at = 0; this.running = false; this.busy = false; this.ready = false; this.fid = 0;
     this.useWorker = typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && typeof createImageBitmap === 'function';
   }
 
@@ -68,7 +68,7 @@ export class CameraVision {
   stop() {
     this.running = false;
     if (this.stream) { this.stream.getTracks().forEach((t) => t.stop()); this.stream = null; }
-    this.video.srcObject = null; this.persons = [];
+    this.video.srcObject = null; this.persons = []; this.cutout.clear();
   }
 
   _loop() {
@@ -93,23 +93,26 @@ export class CameraVision {
 
   _process() {
     if (!this.running || !this.ready || !this.video.videoWidth) return;
-    if (this.busy && performance.now() - this.busySince < 1500) return;
-    this.sctx.globalCompositeOperation = 'copy';
-    this.drawVideo(this.sctx, 0, 0, this.PW, this.PH);
+    if (this.busy && performance.now() - this.busySince < (this.worker ? 4000 : 1500)) return;
+    const small = this.cutout.hold(this.PW, this.PH, (c, w, h) => this.drawVideo(c, 0, 0, w, h));
     this.busy = true; this.busySince = performance.now();
+    const id = ++this.fid;
     if (this.worker) {
-      createImageBitmap(this.small).then((bmp) => {
+      createImageBitmap(small).then((bmp) => {
         if (!this.worker || !this.running) { bmp.close(); this.busy = false; return; }
-        this.worker.postMessage({ type: 'frame', bitmap: bmp }, [bmp]);
+        this.worker.postMessage({ type: 'frame', id, bitmap: bmp }, [bmp]);
       }, () => { this.busy = false; });
     } else {
-      try { this._apply({ type: 'result', ...this.core.process(this.small) }); } catch (e) { console.warn(e); this.busy = false; }
+      try { this._apply({ type: 'result', id, ...this.core.process(small) }); } catch (e) { console.warn(e); this.busy = false; }
     }
   }
 
   _apply(r) {
     if (r?.type !== 'result') return;
-    this.busy = false;
+    const fresh = r.id === this.fid; // 기다리다 다시 보낸 뒤 늦게 온 결과면 지금 잡아 둔 장면과 짝이 안 맞음 → 오리기에는 안 씀
+    if (fresh) this.busy = false;
+    if (!this.running) { r.mask?.close?.(); return; } // 끈 뒤에 늦게 온 결과
+    if (fresh) this.cutout.apply(r.mask); else r.mask?.close?.();
     this.persons = r.persons || []; this.seq++; this.at = performance.now();
   }
 
@@ -123,7 +126,6 @@ export class FakeVision {
   async start() { this.running = true; const tick = () => { if (!this.running) return; this._gen(); this.seq++; this.at = performance.now(); setTimeout(tick, 33); }; tick(); }
   stop() { this.running = false; this.persons = []; }
   destroy() { this.stop(); }
-  drawVideo(ctx, x, y, w, h) { ctx.fillStyle = '#cfe8f7'; ctx.fillRect(x, y, w, h); return true; }
   _gen() {
     const t = (performance.now() - this.t0) / 1000;
     const a = new Array(99).fill(0);

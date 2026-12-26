@@ -299,8 +299,10 @@ function handLoop() {
   mirror.classList.toggle('on', !!showMirror);
   if (showMirror) {
     const w = mirror.width, h = mirror.height;
-    mctx.clearRect(0, 0, w, h);
-    app.vision.drawVideo(mctx, 0, 0, w, h);
+    // 방은 안 보이게 색종이 위에 사람만 오려 붙임
+    mctx.fillStyle = '#ffe9a8'; mctx.fillRect(0, 0, w, h);
+    for (const [x, y, r, c] of [[0.1, 0.2, 0.2, '#8fd0ff'], [0.92, 0.12, 0.17, '#ff9d8f'], [0.95, 0.85, 0.24, '#8fdc9a'], [0.04, 0.95, 0.17, '#ffb84d']]) { mctx.fillStyle = c; mctx.beginPath(); mctx.arc(x * w, y * h, r * h, 0, Math.PI * 2); mctx.fill(); }
+    app.vision.cutout?.draw(mctx, 0, 0, w, h);
     for (const a of app.vision.persons) for (const i of [15, 16]) {
       if (a[i * 3 + 2] < 0.3) continue;
       mctx.fillStyle = '#ffd43b'; mctx.strokeStyle = '#fff'; mctx.lineWidth = 3;

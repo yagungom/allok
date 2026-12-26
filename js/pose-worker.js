@@ -11,8 +11,8 @@ self.onmessage = async (e) => {
     } catch (err) { self.postMessage({ type: 'error', message: String(err?.message || err) }); }
   } else if (m.type === 'frame' && core) {
     let r;
-    try { r = core.process(m.bitmap); } catch (err) { r = { persons: [], error: String(err?.message || err) }; }
+    try { r = core.process(m.bitmap); if (r.mask) r.mask = await createImageBitmap(r.mask); } catch (err) { r = { persons: [], error: String(err?.message || err) }; }
     try { m.bitmap.close(); } catch { /* noop */ }
-    self.postMessage({ type: 'result', ...r });
+    self.postMessage({ type: 'result', id: m.id, ...r }, r.mask ? [r.mask] : []);
   }
 };
