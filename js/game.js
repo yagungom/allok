@@ -208,6 +208,7 @@ export class Painter {
     const dt = Math.min(0.05, (t - this.last) / 1000); this.last = t;
     this.bgT += dt;
     this._updateHands(dt);
+    this.guide?.update(dt);
     if (this.sheet) this.sheet.step(dt);
     const c = this.ctx;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
