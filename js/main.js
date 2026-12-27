@@ -40,12 +40,13 @@ function say(text, force = false) {
 const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xac00 && c <= 0xd7a3 && (c - 0xac00) % 28 ? a : b); };
 
 // ── 화면 ──
-const SCREENS = ['title', 'loading', 'camerr', 'pick', 'play', 'album'];
+const SCREENS = ['title', 'setup', 'loading', 'camerr', 'pick', 'play', 'album'];
 function show(name) {
   for (const s of SCREENS) $(`#scr-${s}`).classList.toggle('on', s === name);
   $('#scr-done').classList.remove('on');
   document.body.dataset.screen = name;
   app.screen = name;
+  painter.front = ['title', 'setup', 'loading', 'camerr'].includes(name);   // 첫 화면 쪽은 밝은 하늘색 바탕에 색칠 그림이 떠다님
 }
 const overlay = (id, on) => $(`#scr-${id}`).classList.toggle('on', on);
 
@@ -59,8 +60,12 @@ function setMode(mode) {
 }
 $$('.mode-btn').forEach((b) => b.addEventListener('click', () => { unlockAudio(); sound.click(); setMode(b.dataset.mode); say(b.dataset.mode === 'real' ? '진짜 색으로 칠해요!' : '내 맘대로 칠해요!', true); }));
 
-$('#btn-touch').addEventListener('click', () => { unlockAudio(); stopCamera(); app.input = 'touch'; openPick(); });
-$('#btn-cam').addEventListener('click', () => { unlockAudio(); startCamera(); });
+let want = 'touch';   // 고르기 창을 연 단추 (카메라로 / 폰으로)
+function openSetup(input) { unlockAudio(); sound.click(); want = input; $('#scr-setup .privacy').hidden = input !== 'camera'; show('setup'); }
+$('#btn-touch').addEventListener('click', () => openSetup('touch'));
+$('#btn-cam').addEventListener('click', () => openSetup('camera'));
+$('#btn-setup-back').addEventListener('click', () => { sound.click(); show('title'); });
+$('#btn-go').addEventListener('click', () => { unlockAudio(); sound.click(); if (want === 'camera') { startCamera(); return; } stopCamera(); app.input = 'touch'; openPick(); });
 $('#btn-camerr-touch').addEventListener('click', () => { app.input = 'touch'; openPick(); });
 $('#btn-camerr-back').addEventListener('click', () => show('title'));
 $('#btn-load-cancel').addEventListener('click', () => { stopCamera(); show('title'); });
@@ -315,6 +320,7 @@ requestAnimationFrame(handLoop);
 setMode(settings.mode);
 updateAlbumCount();
 show('title');
+painter.loadFloaters(['apple', 'trex', 'car', 'cat', 'fish', 'plane'].map(pageById).filter(Boolean));
 document.addEventListener('visibilitychange', () => { if (document.hidden) { sound.stopBgm(); speech.stop(); } else if (app.screen === 'play' && settings.bgm) sound.startBgm(0, 96); });
 // 시험용: ?page=apple 로 바로 그 그림
 const q = new URLSearchParams(location.search);

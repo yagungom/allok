@@ -112,6 +112,8 @@ export class Sheet {
       const r = { idx: regions.length, area: k.area, x0: k.x0, y0: k.y0, x1: k.x1, y1: k.y1, tiny: k.area < MIN_AREA, natural: null, color: null };
       map[k.id] = r.idx; regions.push(r);
     }
+    this.out = new Uint8Array(NN);                 // 바깥(그림이 아닌 곳)
+    for (let i = 0; i < NN; i++) if (label[i] >= 0 && map[label[i]] === -2) this.out[i] = 1;
     const hit = new Int16Array(NN).fill(-1);       // 손·손가락이 닿았을 때 어느 칸인지
     for (let i = 0; i < NN; i++) { const l = label[i]; if (l >= 0) { const m = map[l]; if (m >= 0) hit[i] = m; } }
     // 칠할 때 쓰는 칸 모양은 선 밑까지 조금 넓힘 (색과 선 사이 흰 틈이 안 보이게)
@@ -265,6 +267,23 @@ export class Sheet {
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(this.line, x, y, s, s);
     ctx.restore();
+  }
+
+  // 바탕 없이 그림만 오린 스티커 (하얀 테두리). 첫 화면에서 떠다니며 색이 채워짐
+  sticker(cv) {
+    const N = WORK, S = cv.width, x = cv.getContext('2d');
+    if (!this.cut) {
+      const m = canvas(N), d = new ImageData(N, N);
+      for (let i = 0; i < N * N; i++) if (!this.out[i]) d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = d.data[i * 4 + 3] = 255;
+      m.getContext('2d').putImageData(d, 0, 0); this.cut = m;
+      this.rim = canvas(S); const r = this.rim.getContext('2d'), w = S * 0.022;
+      for (let a = 0; a < 24; a++) r.drawImage(m, Math.cos(a * Math.PI / 12) * w, Math.sin(a * Math.PI / 12) * w, S, S);
+      this.inner = canvas(S);
+    }
+    const n = this.inner.getContext('2d');
+    n.globalCompositeOperation = 'source-over'; this.draw(n, 0, 0, S);
+    n.globalCompositeOperation = 'destination-in'; n.drawImage(this.cut, 0, 0, S, S);
+    x.clearRect(0, 0, S, S); x.drawImage(this.rim, 0, 0); x.drawImage(this.inner, 0, 0);
   }
 
   // 색칠책에 넣을 작은 그림 (JPEG 글자)

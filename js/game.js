@@ -1,6 +1,6 @@
 // 색칠 화면 — 배경, 종이, 물감통, 붓(손가락·손), 번지는 칠, 다 칠하면 그림이 움직임
 import { PALETTE, COLOR } from './pages.js';
-import { WORK } from './sheet.js';
+import { WORK, Sheet, loadSource } from './sheet.js';
 import { handsFrom } from './vision.js';
 
 const TAU = Math.PI * 2;
@@ -21,6 +21,7 @@ export class Painter {
     this.vision = null; this.visionSeq = -1; this.hands = [];
     this.bgT = 0; this.last = performance.now();
     this.cool = new Map();
+    this.front = true; this.floaters = [];   // 첫 화면: 저절로 색칠되며 떠다니는 그림들
     this.blobs = Array.from({ length: 22 }, (_, i) => ({ c: PALETTE[i % 8].hex, x: Math.random(), y: Math.random(), r: 0.03 + Math.random() * 0.05, w: Math.random() * TAU, k: Math.floor(Math.random() * 3) }));
     this.resize();
     addEventListener('resize', () => this.resize());
@@ -210,7 +211,7 @@ export class Painter {
     if (this.sheet) this.sheet.step(dt);
     const c = this.ctx;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    this._drawBg(c);
+    if (this.front) this._drawFront(c, dt); else this._drawBg(c);
     if (this.state !== 'idle' && this.sheet) {
       this._drawPage(c, t);
       if (this.mode === 'free') this._drawPots(c, t);
@@ -219,6 +220,44 @@ export class Painter {
     this._drawPops(c, t);
     this._drawHands(t);
     requestAnimationFrame((tt) => this._frame(tt));
+  }
+
+  // 첫 화면에 떠다닐 그림 준비: 하나씩 천천히 (첫 화면이 멈칫하지 않게)
+  async loadFloaters(pages) {
+    for (const [i, p] of pages.entries()) {
+      const src = await loadSource(p);
+      await new Promise((r) => setTimeout(r, 120));
+      if (!src || !this.front) continue;
+      const sheet = new Sheet(p, src), cv = document.createElement('canvas'); cv.width = cv.height = 360;
+      sheet.sticker(cv); this.floaters.push({ i, sheet, cv, born: this.bgT, next: this.bgT + 0.7 + i * 0.25, hop: -9 });
+    }
+  }
+
+  // 첫 화면 바탕: 맑은 하늘색에 물감 방울이 대각선으로 흐르고, 그림들이 저절로 색칠됨
+  _drawFront(c, dt) {
+    const { W, H, bgT: t } = this, land = W >= H, m = Math.max(W, H);
+    c.fillStyle = '#3fb4ff'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#5cc3ff';
+    for (const b of this.blobs) {
+      const x = ((b.x + t * 0.014) % 1.2 - 0.1) * W, y = ((b.y + t * 0.009) % 1.2 - 0.1) * H, r = b.r * m * 0.8;
+      c.beginPath(); for (const [dx, dy, k] of [[0, 0, 1], [1.25, -0.55, 0.34], [-0.7, 1.05, 0.22]]) { c.moveTo(x + (dx + k) * r, y + dy * r); c.arc(x + dx * r, y + dy * r, r * k, 0, TAU); } c.fill();
+    }
+    const spots = land ? [[0.12, 0.3], [0.88, 0.36], [0.14, 0.76], [0.85, 0.8], null, null] : [[0.24, 0.16], [0.76, 0.175], [0.2, 0.87], [0.8, 0.86], [0.5, 0.92], null];
+    const size = land ? Math.min(H * 0.4, W * 0.2) : Math.min(W * 0.4, H * 0.175);
+    for (const f of this.floaters) {
+      const at = spots[f.i]; if (!at || (f.i === 4 && W > H * 0.7)) continue;
+      const left = f.sheet.fillable.filter((r) => !r.color);
+      if (t > f.next) {
+        if (left.length) { const r = left[Math.floor(Math.random() * left.length)]; r.color = r.natural; f.sheet.fill(r.idx, COLOR[r.natural].hex); f.next = t + (left.length > 1 ? 0.75 : 0.5); }
+        else if (!f.done) { f.done = true; f.hop = t; f.next = t + 5; }
+        else { f.done = false; f.sheet.reset(); f.sheet.sticker(f.cv); f.next = t + 1; }
+      }
+      if (f.sheet.step(dt)) f.sheet.sticker(f.cv);
+      const pop = Math.min(1, (t - f.born) / 0.35), h = t - f.hop, up = h < 1.2 ? Math.abs(Math.sin(h / 0.6 * Math.PI)) * 0.22 : 0;
+      const s = size * (0.6 + 0.4 * pop) * (f.i === 4 ? 0.8 : 1);
+      c.save(); c.globalAlpha = pop; c.translate(at[0] * W, at[1] * H + Math.sin(t * 1.3 + f.i * 1.7) * s * 0.04 - up * s); c.rotate(Math.sin(t * 0.9 + f.i) * 0.09);
+      c.drawImage(f.cv, -s / 2, -s / 2, s, s); c.restore();
+    }
   }
 
   _drawBg(c) {
