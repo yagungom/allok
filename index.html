@@ -28,12 +28,10 @@
   <div id="ui">
     <!-- 시작 -->
     <section id="scr-title" class="screen">
-      <div class="corner corner-l">
-        <button type="button" class="btn btn-icon" data-portal aria-label="게임 목록" title="게임 목록">🏠</button>
-      </div>
-      <div class="corner corner-r">
-        <button type="button" class="btn btn-icon" id="btn-fs" aria-label="전체화면" title="전체화면">⛶</button>
-        <button type="button" class="btn btn-icon" id="btn-settings" aria-label="설정" title="설정">⚙️</button>
+      <div class="title-corner">
+        <button type="button" class="btn" data-portal aria-label="게임 목록" title="게임 목록">🏠</button>
+        <button type="button" class="btn" id="btn-settings">설정</button>
+        <button type="button" class="btn" id="btn-fs" aria-label="전체화면" title="전체화면">⛶</button>
       </div>
       <div class="title-wrap">
         <h1 class="logo" aria-label="알록달록 컬러링북">
@@ -41,16 +39,27 @@
           <span class="l2" aria-hidden="true">컬러링북</span>
         </h1>
         <p class="tagline" data-rotate="*동물·과일·채소·공룡*을 칠해요|칠할 때마다 *색 이름*을 불러 줘요|다 칠하면 그림이 *움직여요*">팔을 <b>휘휘</b> 저으면 물감이 <b>촥!</b></p>
-        <div class="mode" role="radiogroup" aria-label="칠하는 방법">
-          <button type="button" class="mode-btn" data-mode="free" role="radio"><span class="sw sw-free" aria-hidden="true"></span>내 맘대로</button>
-          <button type="button" class="mode-btn" data-mode="real" role="radio"><span class="sw sw-real" aria-hidden="true"></span>진짜 색으로 <small>아기</small></button>
-        </div>
-        <div class="start-row">
-          <button type="button" class="btn btn-big btn-cam" id="btn-cam">📷 카메라로 칠하기<small>팔을 휘둘러 칠해요</small></button>
-          <button type="button" class="btn btn-big btn-touch" id="btn-touch">👆 손가락으로 칠하기<small>폰·태블릿</small></button>
+        <div class="pick">
+          <button type="button" class="btn btn-mode btn-cam" id="btn-cam"><span class="m-big">카메라로</span><span class="m-small">TV·노트북 앞에서 팔을 휘둘러요</span></button>
+          <button type="button" class="btn btn-mode" id="btn-touch"><span class="m-big">폰으로</span><span class="m-small">손가락으로 쓱쓱 문질러요</span></button>
         </div>
         <button type="button" class="btn btn-album" id="btn-album">우리 집 색칠책 <span class="count" id="album-count"></span></button>
-        <p class="privacy">🔒 카메라 영상은 이 기기 안에서만 쓰고 저장하지 않아요 · 색칠책은 이 기기에만 저장돼요</p>
+      </div>
+    </section>
+
+    <!-- 어떻게 놀지 고르기 -->
+    <section id="scr-setup" class="screen dim">
+      <div class="card">
+        <h2>어떻게 칠할까?</h2>
+        <div class="seg" role="radiogroup" aria-label="어떻게 칠할까?">
+          <button type="button" class="mode-btn" data-mode="free" role="radio"><b>내 맘대로</b><small>좋아하는 색을 골라서 칠해요</small></button>
+          <button type="button" class="mode-btn" data-mode="real" role="radio"><b>아기</b><small>문지르기만 하면 진짜 색이 나와요</small></button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn" id="btn-setup-back">뒤로</button>
+          <button type="button" class="btn btn-go" id="btn-go">시작!</button>
+        </div>
+        <p class="privacy">카메라 화면과 색칠책은 이 기기 안에만 있고, 어디에도 보내지 않아요</p>
       </div>
     </section>
 
