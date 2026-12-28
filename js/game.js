@@ -2,6 +2,7 @@
 import { PALETTE, COLOR } from './pages.js';
 import { WORK, Sheet, loadSource } from './sheet.js';
 import { handsFrom } from './vision.js';
+import { Juice } from './juice.js';
 
 const TAU = Math.PI * 2;
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
@@ -18,6 +19,7 @@ export class Painter {
     this.color = 'red';
     this.brushes = new Map();     // 손가락·손마다 붓
     this.parts = []; this.pops = [];
+    this.juice = new Juice({ ink: '#1b1f3b' }); // 칠하는 순간 손맛 (js/juice.js)
     this.vision = null; this.visionSeq = -1; this.hands = [];
     this.bgT = 0; this.last = performance.now();
     this.cool = new Map();
@@ -137,7 +139,10 @@ export class Painter {
     if (!COLOR[key]) return;
     r.color = key; this.cool.set(k, now); this.cool.set(ck, now);
     sh.fill(k, COLOR[key].hex, [clamp(sx, 0, WORK), clamp(sy, 0, WORK)]);
-    this._splash(b.x, b.y, COLOR[key].hex, b.touch ? 10 : 14);
+    // 물감이 철퍽! (색칠하는 중이라 화면은 아주 살짝만 흔들림)
+    this._splash(b.x, b.y, COLOR[key].hex, b.touch ? 16 : 20);
+    this.juice.hit(b.x, b.y, { c: COLOR[key].hex, p: 0.5, k: 0.3 });
+    if (b.touch) this.juice.buzz(12);
     this.cb.onFill?.(r, key);
     if (sh.complete && this.state === 'play') this._finish();
   }
@@ -148,6 +153,7 @@ export class Painter {
     this.state = 'done'; this.doneT = performance.now();
     setTimeout(() => {
       const pg = this.page;
+      this.juice.wave(pg.x + pg.s / 2, pg.y + pg.s / 2, { r: pg.s * 0.4, n: 3, grow: 1.4 }); this.juice.kick(0.6, Math.PI / 2); this.juice.cheer(80);
       for (let i = 0; i < 46; i++) this._star(pg.x + pg.s / 2, pg.y + pg.s / 2, PALETTE[i % 8].hex, true);
       this.cb.onComplete?.();
     }, 450);
@@ -212,12 +218,13 @@ export class Painter {
     if (this.sheet) this.sheet.step(dt);
     const c = this.ctx;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    this.juice.fit(this.W, this.H); this.juice.update(dt); this.juice.push(c);
     if (this.front) this._drawFront(c, dt); else this._drawBg(c);
     if (this.state !== 'idle' && this.sheet) {
       this._drawPage(c, t);
       if (this.mode === 'free') this._drawPots(c, t);
     }
-    this._drawParts(c, dt);
+    this._drawParts(c, dt); this.juice.draw(c);
     this._drawPops(c, t);
     this._drawHands(t);
     requestAnimationFrame((tt) => this._frame(tt));
