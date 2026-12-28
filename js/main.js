@@ -7,6 +7,8 @@ import { CameraVision, FakeVision } from './vision.js';
 import { GameSound } from './sound.js';
 import { speech } from './speech.js';
 import * as fs from './fullscreen.js';
+import { wantsPractice, askPractice } from './coach.js';
+import { startLearn, KEY as LEARN } from './learn.js';
 
 const SET_KEY = 'allok.settings', ALBUM_KEY = 'allok.album', ALBUM_MAX = 60;
 const settings = Object.assign({ sfx: true, bgm: true, voice: true, mirror: true, reach: '1', model: 'lite', cam: '', mode: 'free' }, store.get(SET_KEY, {}));
@@ -153,6 +155,8 @@ async function play(page) {
   painter.reachMul = Number(settings.reach) || 1;
   painter.start(app.sheet);
   show('play');
+  // 처음이면 어린이·손가락 그림이 같이 해 보여 줌 (카메라와 손가락은 따로)
+  endGuide(); if (wantsPractice(LEARN, app.input)) painter.guide = startLearn(painter, { host: document.body, input: app.input, onDone: () => { painter.guide = null; } });
   $('#scr-play').classList.toggle('cam', app.input === 'camera');
   $('#play-name').textContent = page.name;
   updateDots();
@@ -175,7 +179,8 @@ function updateDots() {
     d.append(i);
   }
 }
-function leavePlay() { painter.stop(); sound.stopBgm(); app.sheet = null; }
+function endGuide() { painter.guide?.close(); painter.guide = null; }
+function leavePlay() { endGuide(); painter.stop(); sound.stopBgm(); app.sheet = null; }
 $('#btn-play-back').addEventListener('click', () => { sound.click(); leavePlay(); openPick(); });
 $('#btn-play-reset').addEventListener('click', () => { sound.click(); if (app.page) play(app.page); });
 
@@ -267,6 +272,7 @@ for (const [id, key] of [['#set-reach', 'reach'], ['#set-model', 'model'], ['#se
 }
 sound.sfxOn = settings.sfx; sound.bgmOn = settings.bgm; speech.on = settings.voice;
 $('#btn-settings').addEventListener('click', () => { unlockAudio(); $('#voice-credit').textContent = speech.credit || ''; overlay('settings', true); });
+$('#btn-practice').addEventListener('click', () => { sound.click(); askPractice(); overlay('settings', false); say('그림을 고르면 같이 칠해 봐요!', true); });
 $('#btn-settings-close').addEventListener('click', () => overlay('settings', false));
 
 // ── 전체화면 ──
